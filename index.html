@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Ulang Tahun! 🎂🐹</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d8f5e4;--bg2:#ffe3ee;--card:#fffffff0;--ink:#5b3a29;--pink:#ff7aa2;--yuzu:#ffb02e;--water:#8fd8f0;--fur:#c28e5c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1f3a33;--bg2:#3b2540;--card:#4a3550f0;--ink:#ffeedd;--water:#4aa6c7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#1f3a33;--bg2:#3b2540;--card:#4a3550f0;--ink:#ffeedd;--water:#4aa6c7;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:'Baloo 2','Comic Sans MS',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden;text-align:center}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));opacity:0;pointer-events:none;transform:scale(.94);transition:opacity .5s,transform .5s;z-index:2}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+h1{font-size:clamp(28px,9vw,40px);line-height:1.1;margin:0;font-weight:800}
+p{margin:0;font-size:18px;max-width:30ch}
+.btn{border:0;font:inherit;font-weight:700;font-size:19px;color:#fff;background:var(--pink);padding:13px 28px;border-radius:99px;box-shadow:0 6px 0 #d4507a;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #d4507a}
+.btn.alt{background:var(--yuzu);box-shadow:0 6px 0 #d58a0c}
+.btn.alt:active{box-shadow:0 1px 0 #d58a0c}
+.hide{display:none!important}
+.fall{position:fixed;top:-40px;font-size:24px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.pop{position:fixed;z-index:9;pointer-events:none;font-size:26px;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-140px) scale(1.5);opacity:0}}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:9;pointer-events:none;animation:fall 2.6s ease-in forwards}
+/* hadiah */
+.gift{font-size:110px;line-height:1;cursor:pointer;animation:wob 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 8px var(--shadow,#0003))}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+/* capybara */
+.capy{width:min(86vw,340px);cursor:pointer;overflow:visible;user-select:none}
+.capy .body{animation:bob 3s ease-in-out infinite;transform-origin:130px 140px}
+.capy.hit .body{animation:jump .5s}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1deg)}}
+@keyframes jump{40%{transform:translateY(-26px) scale(1.06,.94)}}
+.eye{transform-origin:200px 98px;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.w1{animation:wave 3s ease-in-out infinite}.w2{animation:wave 4s ease-in-out infinite reverse}
+@keyframes wave{50%{transform:translateX(-12px)}}
+.steam{animation:steam 3s ease-in infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(0)}40%{opacity:.7}100%{opacity:0;transform:translateY(-30px)}}
+.bubble{background:var(--card);border-radius:20px;padding:10px 18px;font-weight:700;box-shadow:0 4px 14px #0002;min-height:46px;max-width:300px}
+/* kue */
+.flame{transform-origin:100px 40px;animation:flick .4s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.88,1.1) rotate(4deg)}}
+.cake.out .flame{display:none}
+/* surat */
+.card{background:var(--card);border-radius:26px;padding:22px 20px;box-shadow:0 10px 30px #0002;max-width:360px;width:100%;text-align:left;font-size:16px;line-height:1.5;white-space:pre-wrap;min-height:290px;max-height:68vh;overflow-y:auto;border:3px dashed var(--pink)}
+.meter{width:min(80vw,300px);height:18px;border-radius:99px;background:#0002;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yuzu),var(--pink));transition:width .3s}
+#music{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:10;width:46px;height:46px;border-radius:50%;border:0;font-size:22px;background:var(--card);box-shadow:0 3px 10px #0003;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<button id="music" aria-label="Putar musik">🎵</button>
+
+<section class="scene on" id="s0">
+  <div class="gift" id="gift">🎁</div>
+  <h1>Ada kejutan<br>buat Lara!</h1>
+  <p>Ketuk hadiahnya ya~</p>
+</section>
+
+<section class="scene" id="s1">
+  <h1>Tiup lilinnya dulu! 🕯️</h1>
+  <svg class="cake" id="cake" viewBox="0 0 200 190" width="230" aria-label="Kue ulang tahun">
+    <ellipse cx="100" cy="176" rx="90" ry="9" fill="#0002"/>
+    <rect x="20" y="118" width="160" height="52" rx="16" fill="#ffb3cb"/>
+    <rect x="38" y="76" width="124" height="48" rx="14" fill="#fff0c9"/>
+    <path d="M20 128q10 14 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0v-8H20z" fill="#fff"/>
+    <path d="M38 86q10 12 20 0t20 0 20 0 20 0 20 0 20 0v-8H38z" fill="#ff7aa2"/>
+    <circle cx="60" cy="146" r="5" fill="#ffb02e"/><circle cx="100" cy="150" r="5" fill="#8fd8f0"/><circle cx="140" cy="146" r="5" fill="#ffb02e"/>
+    <rect x="94" y="46" width="12" height="32" rx="4" fill="#8fd8f0"/>
+    <path class="flame" d="M100 18q-12 14-6 24a6 6 0 0 0 12 0q6-10-6-24z" fill="#ffb02e"/>
+    <path class="flame" d="M100 28q-6 8-3 13a3 3 0 0 0 6 0q3-5-3-13z" fill="#fff3b0"/>
+  </svg>
+  <button class="btn" id="blow">Tiup lilin 💨</button>
+  <button class="btn alt hide" id="next1">Lanjut 💌</button>
+</section>
+
+<section class="scene" id="s2">
+  <div class="card" id="letter"></div>
+  <button class="btn alt hide" id="next2">Masih ada lagi 🐹</button>
+</section>
+
+<section class="scene" id="s3">
+  <h1>Main sama Kapi yuk!</h1>
+  <div class="bubble" id="bubble">Elus Kapi dong, ketuk aku~ 🍊</div>
+  <svg class="capy" id="capy" viewBox="0 0 270 200" aria-label="Capybara lucu sedang berendam">
+    <g class="body">
+      <ellipse cx="125" cy="130" rx="88" ry="50" fill="#b98255"/>
+      <ellipse cx="190" cy="105" rx="50" ry="41" fill="#c28e5c"/>
+      <ellipse cx="227" cy="119" rx="25" ry="20" fill="#a8734a"/>
+      <ellipse cx="241" cy="108" rx="8" ry="5.5" fill="#4a2e20"/>
+      <path d="M222 128q8 6 16 0" stroke="#4a2e20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="160" cy="72" rx="9" ry="11" fill="#a8734a"/>
+      <ellipse cx="205" cy="68" rx="9" ry="11" fill="#a8734a"/>
+      <g class="eye"><circle cx="200" cy="98" r="6" fill="#2b1a12"/><circle cx="202" cy="96" r="2" fill="#fff"/></g>
+      <circle cx="206" cy="119" r="8" fill="#ff8fab" opacity=".75"/>
+      <g><circle cx="182" cy="64" r="15" fill="#ffb02e"/><path d="M182 50q8-10 16-4-6 10-16 4z" fill="#5fbf6a"/></g>
+    </g>
+    <path class="w1" d="M0 128q22-14 44 0t44 0 44 0 44 0 44 0 44 0 44 0v72H0z" fill="#8fd8f0" opacity=".8"/>
+    <path class="w2" d="M0 148q22-12 44 0t44 0 44 0 44 0 44 0 44 0 44 0v52H0z" fill="#6bc3e3" opacity=".85"/>
+    <text class="steam" x="40" y="110" font-size="22">♨️</text>
+    <text class="steam" x="80" y="110" font-size="18" style="animation-delay:1.2s">♨️</text>
+  </svg>
+  <div class="meter"><i id="fill"></i></div>
+  <p id="lvl">Level Kapi bahagia: 0%</p>
+</section>
+
+<script>
+const NAMA = "Lara";        // nama temanmu
+const PENGIRIM = "Temanmu"; // ganti dengan namamu
+const $ = id => document.getElementById(id);
+const scenes = [0,1,2,3].map(i => $('s'+i));
+const go = n => scenes.forEach((s,i) => s.classList.toggle('on', i===n));
+
+// hiasan jatuh di latar belakang
+setInterval(() => {
+  const e = document.createElement('span');
+  e.className = 'fall';
+  e.textContent = ['🍊','🌸','✨','🌿','💛'][Math.random()*5|0];
+  e.style.left = Math.random()*100 + 'vw';
+  e.style.animationDuration = 6 + Math.random()*5 + 's';
+  e.style.opacity = .55;
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 11500);
+}, 700);
+
+const pop = (x, y, t) => {
+  const e = document.createElement('span');
+  e.className = 'pop'; e.textContent = t;
+  e.style.left = x + 'px'; e.style.top = y + 'px';
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 1200);
+};
+const confetti = (n = 70) => {
+  const cols = ['#ff7aa2','#ffb02e','#8fd8f0','#7bd88f','#fff'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i');
+    c.className = 'conf';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = cols[i % cols.length];
+    c.style.animationDelay = Math.random()*.8 + 's';
+    c.style.borderRadius = i % 3 ? '2px' : '50%';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3600);
+  }
+};
+
+// musik: lagu selamat ulang tahun lewat WebAudio
+let ctx, playing = false;
+const tune = [[392,.5],[392,.2],[440,.7],[392,.7],[523,.7],[494,1.3],[392,.5],[392,.2],[440,.7],[392,.7],[587,.7],[523,1.3],
+  [392,.5],[392,.2],[784,.7],[659,.7],[523,.7],[494,.7],[440,1.1],[698,.5],[698,.2],[659,.7],[523,.7],[587,.7],[523,1.5]];
+function play() {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  let t = ctx.currentTime + .05;
+  tune.forEach(([f, d]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.25, t + .03);
+    g.gain.exponentialRampToValueAtTime(.0001, t + d * .9);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + d);
+    t += d * .9;
+  });
+  playing = true;
+  setTimeout(() => playing = false, (t - ctx.currentTime) * 1000);
+}
+$('music').onclick = () => { try { if (!playing) play(); } catch (e) {} };
+
+// 1) buka hadiah
+$('gift').onclick = () => {
+  confetti(50);
+  setTimeout(() => go(1), 500);
+  try { if (!playing) play(); } catch (e) {}
+};
+
+// 2) tiup lilin
+const blow = () => {
+  const cake = $('cake');
+  if (cake.classList.contains('out')) return;
+  cake.classList.add('out');
+  confetti(90);
+  $('blow').classList.add('hide');
+  $('next1').classList.remove('hide');
+};
+$('blow').onclick = blow;
+$('cake').onclick = blow;
+
+// 3) surat diketik
+const surat = `Happy birthday yaa, ${NAMA}! 🥳🎂\n\nSemoga di umur yang baru ini, segala hal baik selalu menyertai langkahmu. Semoga apa pun yang sedang kamu usahakan bisa tercapai, segala doa yang selama ini kamu panjatkan satu per satu menemukan jalannya, dan kamu selalu diberikan kesehatan, kebahagiaan, kekuatan dalam menghadapi apa pun.\n\nTerima kasih sudah menjadi pribadi yang menyenangkan. Jangan terlalu keras sama diri sendiri ya. Kalau ada hari-hari yang terasa berat, semoga kamu selalu punya alasan untuk tetap tersenyum dan semangat menjalani semuanya.\n\nPokoknya, semoga tahun ini menjadi tahun yang jauh lebih baik dari sebelumnya. Tetap jadi dirimu sendiri, tetap bersinar dengan caramu, dan jangan lupa bahagia. Have a wonderful birthday! 🥳`;
+$('next1').onclick = () => {
+  go(2);
+  const el = $('letter'); el.textContent = '';
+  const ch = Array.from(surat); let i = 0;
+  const done = () => { clearInterval(iv); el.textContent = surat; $('next2').classList.remove('hide'); };
+  const iv = setInterval(() => {
+    el.textContent += ch[i++];
+    if (i >= ch.length) done();
+  }, 20);
+  el.onclick = done;
+};
+
+// 4) elus capybara
+$('next2').onclick = () => { go(3); confetti(40); };
+const ucap = ['Kapi senang! 🥰','Elus lagi dong~','Kamu baik banget, kayak jeruk yuzu 🍊','Tenang, semuanya baik-baik aja 🌿','Selamat ulang tahun ya! 🎂','Hangat banget airnya… ♨️','Kapi sayang kamu! 💕'];
+let taps = 0;
+$('capy').onclick = e => {
+  taps++;
+  const c = $('capy'); c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
+  $('bubble').textContent = taps === 15 ? 'Level MAX! Kamu hebat! 🎉🐹' : ucap[Math.random()*ucap.length|0];
+  const pct = Math.min(100, taps * 100 / 15 | 0);
+  $('fill').style.width = pct + '%';
+  $('lvl').textContent = 'Level Kapi bahagia: ' + pct + '%';
+  pop(e.clientX - 10, e.clientY - 20, ['💖','🍊','✨','🌸'][taps % 4]);
+  if (taps === 15) confetti(120);
+};
+</script>
+</body>
+</html>
